@@ -598,7 +598,7 @@ svg.addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t)retu
 
 /* rosácea */
 (()=>{const cols=['#2f63d0','#b3264a','#3b4fb0','#d9a93a'];let p='';for(let k=0;k<16;k++)p+=`<path class="pn" style="animation-delay:${(-k*10/16*5)%10}s" transform="rotate(${k*22.5})" d="M0 -24Q13 -58 0 -94Q-13 -58 0 -24Z" fill="${cols[k%4]}" fill-opacity=".35" stroke="#f1d798" stroke-opacity=".45" stroke-width=".7"/>`;for(let k=0;k<8;k++)p+=`<circle transform="rotate(${k*45+22.5})" cy="-34" r="9" fill="#c9a24a" fill-opacity=".22" stroke="#e6cf93" stroke-opacity=".35" stroke-width=".5"/>`;for(let k=0;k<32;k++)p+=`<circle transform="rotate(${k*11.25})" cy="-97" r="2.4" fill="#e6cf93" fill-opacity=".4"/>`;
-$('rose').innerHTML=`<svg viewBox="-100 -100 200 200"><defs><radialGradient id="rg"><stop offset="0" stop-color="#fff1c8" stop-opacity=".55"/><stop offset=".35" stop-color="#f1d798" stop-opacity=".18"/><stop offset="1" stop-color="#f1d798" stop-opacity="0"/></radialGradient></defs><circle class="halo" r="100" fill="url(#rg)"/><circle r="99" fill="none" stroke="#f1d798" stroke-opacity=".4"/>${p}<circle r="16" fill="#1d3f8f" fill-opacity=".7" stroke="#f1d798" stroke-opacity=".55"/><path d="M-2 -10h4v7h7v4h-7v10h-4v-10h-7v-4h7z" fill="#e6cf93" fill-opacity=".7"/></svg>`})();
+$('rose').innerHTML=`<svg viewBox="-100 -100 200 200"><defs><radialGradient id="rg"><stop offset="0" stop-color="#fff1c8" stop-opacity=".55"/><stop offset=".35" stop-color="#f1d798" stop-opacity=".18"/><stop offset="1" stop-color="#f1d798" stop-opacity="0"/></radialGradient></defs><circle class="halo" r="100" fill="url(#rg)"/><circle r="99" fill="none" stroke="#f1d798" stroke-opacity=".4"/>${p}<circle r="16" fill="#1d3f8f" fill-opacity=".7" stroke="#f1d798" stroke-opacity=".55"/><path d="M0 -11L2.6 -2.6L11 0L2.6 2.6L0 11L-2.6 2.6L-11 0L-2.6 -2.6Z" fill="#f1d798" fill-opacity=".85"/><circle r="2.2" fill="#fff6dc"/></svg>`})();
 
 /* ---------- interface do terço ---------- */
 const ui={where:$('where'),t:$('ptitle'),c:$('pcount'),med:$('med'),tx:$('ptext'),prev:$('bPrev'),next:$('bNext'),bar:$('bar'),barI:$('barI'),pt:$('ptxt'),dm:$('dm')};
@@ -820,7 +820,11 @@ const PR=[['sinal'],['ofer'],['credo'],['pn'],['am'],['gl'],['fat'],['agr'],['sa
 $('prayers').innerHTML=PR.map(([k])=>`<details><summary>${P[k].t}</summary><div class="bx">${k==='lad'?ladHTML():P[k].x.map(p=>`<p>${p}</p>`).join('')}</div></details>`).join('')+`<details><summary>Ave-Marias iniciais</summary><div class="bx">${INTRO_AM.map(v=>`<p>Ave-Maria, ${v[0]}, pedindo o aumento da ${v[1]}.</p>`).join('')}<p class="note2" style="margin:0">Costume brasileiro, opcional, antes das três primeiras Ave-Marias.</p></div></details><details><summary>Jaculatórias</summary><div class="bx">${JAC.map(j=>`<p>${j}</p>`).join('')}<p class="note2" style="margin:0">Podem ser rezadas depois do “Ó meu Jesus”, ao fim de cada dezena.</p></div></details>`;
 
 /* ---------- instalação e modo offline ---------- */
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){
+ const had=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+}
 /* ---------- início ---------- */
 applyFs();setNoite(pref.noite);renderCal();renderInts();renderDiary();render();upd();
 }
