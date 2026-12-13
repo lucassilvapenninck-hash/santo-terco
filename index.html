@@ -655,7 +655,7 @@ ui.next.onclick=next;ui.prev.onclick=prev;
 const pauseV=$('pauseV');
 $('bPause').onclick=()=>{pauseV.classList.add('on');$('bCont').focus()};
 $('bCont').onclick=()=>{pauseV.classList.remove('on');ui.next.focus()};
-$('bRestart').onclick=()=>{prog=Object.assign(fresh(),{set:prog.set});render()};
+$('bRestart').onclick=()=>{$('veil').classList.remove('on');prog=Object.assign(fresh(),{set:prog.set});render()};
 $('selSet').onchange=e=>{prog.set=e.target.value;render()};
 function rebuild(){const key=sk(steps[prog.i]);steps=build();reindex();const j=steps.findIndex(s=>sk(s)===key);prog.i=j>=0?j:Math.min(prog.i,steps.length-1);prog.max=Math.min(prog.max,steps.length-1);render()}
 $('oOfer').checked=pref.ofer;$('oLad').checked=pref.lad;
