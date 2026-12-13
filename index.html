@@ -68,10 +68,13 @@ button{cursor:pointer}
 
 /* oratório */
 .room{position:relative;isolation:isolate;overflow:hidden;color:var(--iv);
-background:radial-gradient(120% 70% at 50% -10%,rgba(243,210,140,.22),transparent 60%),linear-gradient(180deg,var(--night) 0%,var(--deep) 45%,var(--vin) 100%);
+background:radial-gradient(70% 45% at 50% -6%,rgba(246,216,150,.26),transparent 70%),radial-gradient(60% 50% at 22% 40%,rgba(34,66,150,.32),transparent 70%),radial-gradient(70% 60% at 85% 100%,rgba(120,20,48,.55),transparent 70%),linear-gradient(180deg,#060818 0%,#0d0f2a 42%,#1c0e2a 70%,#3a0b22 100%);
 padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,56px)}
 .noite .room{background:radial-gradient(100% 60% at 50% -10%,rgba(200,140,70,.12),transparent 60%),linear-gradient(180deg,#05060d,#0b0812 60%,#1d0710)}
-.rays{position:absolute;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(from 160deg at 50% -8%,transparent 0deg,rgba(255,226,160,.07) 4deg,transparent 9deg,transparent 14deg,rgba(255,226,160,.05) 17deg,transparent 22deg,transparent 28deg,rgba(255,226,160,.06) 31deg,transparent 36deg,transparent 360deg)}
+.rays{position:absolute;inset:-4% -10%;z-index:-1;pointer-events:none;transform-origin:50% 0;animation:sway 16s ease-in-out infinite alternate;background:conic-gradient(from 160deg at 50% -8%,transparent 0deg,rgba(255,226,160,.07) 4deg,transparent 9deg,transparent 14deg,rgba(255,226,160,.05) 17deg,transparent 22deg,transparent 28deg,rgba(255,226,160,.06) 31deg,transparent 36deg,transparent 360deg)}
+@keyframes sway{0%{transform:rotate(-2.5deg);opacity:.65}100%{transform:rotate(2.5deg);opacity:1}}
+.room::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(28% 32% at 6% 100%,rgba(255,170,80,.22),transparent 70%),radial-gradient(28% 32% at 94% 100%,rgba(255,170,80,.2),transparent 70%);animation:candle 4.2s ease-in-out infinite}
+@keyframes candle{0%,100%{opacity:.75}23%{opacity:1}41%{opacity:.82}63%{opacity:.97}82%{opacity:.7}}
 #motes{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .roomhead{max-width:1240px;margin:0 auto 10px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
 .roomhead h1{font-size:clamp(34px,5vw,52px);color:var(--g1);font-weight:600}
@@ -81,10 +84,13 @@ padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,56px)}
 select{min-height:44px;border-radius:999px;border:1px solid rgba(201,162,74,.5);background:rgba(10,12,28,.6);color:var(--iv);padding:6px 14px;font-size:16px}
 .stage{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(16px,3vw,48px);align-items:center}
 .beads{position:relative;display:grid;place-items:center}
-.rose{position:absolute;width:min(118%,640px);aspect-ratio:1;top:50%;left:50%;translate:-50% -56%;z-index:-1;opacity:.5;pointer-events:none}
-.rose svg{width:100%;height:100%;animation:turn 420s linear infinite}
+.rose{position:absolute;width:min(118%,640px);aspect-ratio:1;top:50%;left:50%;translate:-50% -56%;z-index:-1;opacity:.62;pointer-events:none}
+.rose svg{width:100%;height:100%}
+.rose .pn{animation:glass 10s ease-in-out infinite}
+@keyframes glass{0%,100%{fill-opacity:.2}50%{fill-opacity:.55}}
+.rose .halo{animation:glow 7s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
 .noite .rose{opacity:.22}
-@keyframes turn{to{transform:rotate(360deg)}}
 #rosary{width:100%;max-height:min(calc(100vh - 200px),720px);height:auto;overflow:visible}
 .bd{cursor:pointer;transition:fill .6s,opacity .6s}
 .bd.s{fill:url(#gS)}.bd.L{fill:url(#gL)}
@@ -115,6 +121,11 @@ select{min-height:44px;border-radius:999px;border:1px solid rgba(201,162,74,.5);
 .med .fruit{margin-top:8px;font-size:15px;color:#d6c39a}
 .ptext{font-size:calc(21px * var(--fs));line-height:1.62;color:var(--iv);max-height:min(46vh,480px);overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b5428 transparent}
 .ptext p{margin:0 0 .55em}
+.enter{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+.enter2{animation:enter .9s .08s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.spark{fill:none;stroke:#fff1c2;stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:spark .9s ease-out forwards;pointer-events:none}
+@keyframes spark{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
 .ptext>p:first-child::first-letter{font-family:var(--disp);font-size:2.6em;line-height:.8;float:left;padding:.08em .1em 0 0;color:var(--g1);font-weight:700}
 .ptext .vr{color:#e6cf93;font-style:italic}
 .ptext .note{font-size:.8em;color:#cdbf9f;font-style:italic}
@@ -586,8 +597,8 @@ const beadEls={};svg.querySelectorAll('[data-b]').forEach(e=>beadEls[e.dataset.b
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t)return;const b=t.dataset.b;let i=steps.findIndex(s=>s.b===b);if(b==='cross'&&prog.i>steps.length-3)i=steps.length-1;if(i>=0)go(i,0)});
 
 /* rosácea */
-(()=>{const cols=['#2c56a8','#8e2240','#2c56a8','#c9a24a'];let p='';for(let k=0;k<16;k++)p+=`<path transform="rotate(${k*22.5})" d="M0 -24Q13 -58 0 -94Q-13 -58 0 -24Z" fill="${cols[k%4]}" fill-opacity=".32" stroke="#e6cf93" stroke-opacity=".35" stroke-width=".6"/>`;for(let k=0;k<8;k++)p+=`<circle transform="rotate(${k*45+22.5})" cy="-34" r="9" fill="#c9a24a" fill-opacity=".22" stroke="#e6cf93" stroke-opacity=".35" stroke-width=".5"/>`;for(let k=0;k<32;k++)p+=`<circle transform="rotate(${k*11.25})" cy="-97" r="2.4" fill="#e6cf93" fill-opacity=".4"/>`;
-$('rose').innerHTML=`<svg viewBox="-100 -100 200 200"><circle r="99" fill="none" stroke="#e6cf93" stroke-opacity=".35"/>${p}<circle r="16" fill="#16306b" fill-opacity=".6" stroke="#e6cf93" stroke-opacity=".5"/><path d="M-2 -10h4v7h7v4h-7v10h-4v-10h-7v-4h7z" fill="#e6cf93" fill-opacity=".7"/></svg>`})();
+(()=>{const cols=['#2f63d0','#b3264a','#3b4fb0','#d9a93a'];let p='';for(let k=0;k<16;k++)p+=`<path class="pn" style="animation-delay:${(-k*10/16*5)%10}s" transform="rotate(${k*22.5})" d="M0 -24Q13 -58 0 -94Q-13 -58 0 -24Z" fill="${cols[k%4]}" fill-opacity=".35" stroke="#f1d798" stroke-opacity=".45" stroke-width=".7"/>`;for(let k=0;k<8;k++)p+=`<circle transform="rotate(${k*45+22.5})" cy="-34" r="9" fill="#c9a24a" fill-opacity=".22" stroke="#e6cf93" stroke-opacity=".35" stroke-width=".5"/>`;for(let k=0;k<32;k++)p+=`<circle transform="rotate(${k*11.25})" cy="-97" r="2.4" fill="#e6cf93" fill-opacity=".4"/>`;
+$('rose').innerHTML=`<svg viewBox="-100 -100 200 200"><defs><radialGradient id="rg"><stop offset="0" stop-color="#fff1c8" stop-opacity=".55"/><stop offset=".35" stop-color="#f1d798" stop-opacity=".18"/><stop offset="1" stop-color="#f1d798" stop-opacity="0"/></radialGradient></defs><circle class="halo" r="100" fill="url(#rg)"/><circle r="99" fill="none" stroke="#f1d798" stroke-opacity=".4"/>${p}<circle r="16" fill="#1d3f8f" fill-opacity=".7" stroke="#f1d798" stroke-opacity=".55"/><path d="M-2 -10h4v7h7v4h-7v10h-4v-10h-7v-4h7z" fill="#e6cf93" fill-opacity=".7"/></svg>`})();
 
 /* ---------- interface do terço ---------- */
 const ui={where:$('where'),t:$('ptitle'),c:$('pcount'),med:$('med'),tx:$('ptext'),prev:$('bPrev'),next:$('bNext'),bar:$('bar'),barI:$('barI'),pt:$('ptxt'),dm:$('dm')};
@@ -617,6 +628,7 @@ function render(){
   if(s.k==='ofer'||(s.k==='sinal'&&prog.i===0&&!pref.ofer)){const sel=ints.filter(x=>x.inc&&!x.ok);if(sel.length)tx+=`<div class="offer">Neste terço, ofereço:<ul>${sel.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div>`}
  }
  ui.tx.innerHTML=tx;ui.tx.scrollTop=0;
+ if(!reduced)for(const [el,c] of [[ui.t,'enter'],[ui.tx,'enter2'],[ui.med,'enter2']]){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
  for(const b in beadEls){const el=beadEls[b];el.classList.toggle('done',lastIdx[b]<prog.i)}
  const p=B[s.b];$('halo').style.transform=`translate(${p.x}px,${p.y-(s.b==='cross'?13:0)}px)`;
  const pc=Math.round(prog.i/(steps.length-1)*100);ui.barI.style.width=pc+'%';ui.bar.setAttribute('aria-valuenow',pc);
@@ -633,7 +645,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let vt;
 function veil(d){if(reduced)return;const set=M[prog.set],m=set.l[d];$('vRn').textContent=ROM[d];$('vT').textContent=m[0];$('vS').textContent=`${cap(ORD[d])} mistério ${set.adj} · ${m[1]}`;const v=$('veil');v.classList.add('on');clearTimeout(vt);vt=setTimeout(()=>v.classList.remove('on'),2800)}
 $('veil').addEventListener('click',()=>$('veil').classList.remove('on'));
+function spark(b){if(reduced||!B[b]||b==='cross'||b==='medal')return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','spark');c.setAttribute('cx',B[b].x);c.setAttribute('cy',B[b].y);c.setAttribute('r',B[b].L?10:7);svg.appendChild(c);setTimeout(()=>c.remove(),950)}
 function go(i,dir){
+ if(dir>0&&steps[i]&&steps[i].b!==steps[prog.i].b)spark(steps[prog.i].b);
  i=Math.max(0,Math.min(steps.length-1,i));resumed=false;
  if(dir>0&&prog.i>=prog.max){tally(steps[prog.i].k);prog.max=prog.i+1}
  prog.i=i;render();
